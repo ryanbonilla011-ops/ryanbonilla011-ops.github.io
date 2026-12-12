@@ -1,0 +1,41 @@
+name: Import portfolio website
+on:
+  push:
+    branches: [main]
+    paths: ['Ryan_Bonilla_Portfolio_Original_Style.zip']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and extract portfolio
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path, PurePosixPath
+          archive = Path("Ryan_Bonilla_Portfolio_Original_Style.zip")
+          allowed = {"index.html","rc.html","wing.html","vtol.html","chassis.html","site.css","styles.css","README.md"}
+          with ZipFile(archive) as z:
+              names = z.namelist()
+              assert "index.html" in names and "website-resume/Resume Ryan Bonilla.pdf" in names
+              for info in z.infolist():
+                  p = PurePosixPath(info.filename)
+                  assert not p.is_absolute() and ".." not in p.parts and not info.filename.startswith(".")
+                  assert not info.is_dir()
+                  assert info.filename in allowed or p.parts[0] in {"assets","aerostruct","website-resume"}
+              z.extractall(".")
+          PY
+      - name: Commit website files
+        run: |
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html rc.html wing.html vtol.html chassis.html site.css styles.css README.md assets aerostruct website-resume .nojekyll
+          git rm -- Ryan_Bonilla_Portfolio_Original_Style.zip
+          git commit -m "Import engineering portfolio website"
+          git push
