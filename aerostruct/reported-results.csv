@@ -1,0 +1,17 @@
+metric,value,unit,report_source
+Baseline modeled mass,698.083,kg,p. 52
+Optimized modeled mass,548.285,kg,p. 52
+Mass saved,149.798,kg,p. 52
+Mass reduction,21.458504,%,p. 53
+Physical finite elements,240908,count,p. 52
+Peak aluminum stress,206.532,MPa,p. 45
+Provisional yield factor of safety,1.5494,dimensionless,p. 45
+First positive linear buckling factor,2.3725,dimensionless,p. 48
+Local seat relative floor panel deflection,4.70936,mm,p. 49
+Sampled ovalization,0.388374,%,p. 46
+Aft reference-point displacement magnitude,6.353825,mm,p. 45
+First prestressed natural frequency,21.167079,Hz,p. 50
+Final regional hoop stress difference,0.763,%,p. 62
+Final regional bending amplitude difference,2.869,%,p. 62
+Final regional torsional shear difference,1.873,%,p. 62
+Final regional transverse shear difference,1.421,%,p. 62
