@@ -1,0 +1,56 @@
+name: Replace portfolio resume (2026-12-14)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/replace-resume-2026-12-14.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct and verify exact uploaded PDF
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, re, zlib
+          from pathlib import Path
+          p = Path('website-resume/Resume Ryan Bonilla.pdf')
+          old = p.read_bytes()
+          expected = '18e147132f3d876fd4c7852dcbff71b882442b915e98e9853c1560feee30e02b'
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          if sha(old) == expected:
+              print('Already updated')
+              raise SystemExit(0)
+          assert sha(old) == '32f7f64191039439d813a09dc1d98f77c2721cfe544329e9e9b26d90c75f19bf', 'Unexpected previous PDF'
+          patch_raw = zlib.decompress(base64.b64decode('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'))
+          assert sha(patch_raw) == '21ee3723a837c5a709a65ffec83f34d36d86945041ecd74409b9634aee116dea'
+          patch = json.loads(patch_raw)
+          streams = {}
+          for n in (2, 48, 51):
+              m = re.search(rb'(?m)^'+str(n).encode()+rb' 0 obj\n<<[^\n]*>>\nstream\n', old)
+              assert m
+              e = old.index(b'\nendstream', m.end())
+              streams[n] = zlib.decompress(old[m.end():e])
+              old = old[:m.end()] + f'__PDF_STREAM_{n}__'.encode() + old[e:]
+          def apply(a, ops):
+              return b''.join(base64.b64decode(x) if isinstance(x, str) else a[x[0]:x[0]+x[1]] for x in ops)
+          new = apply(old, patch['skeleton'])
+          for n in (2, 48, 51):
+              d = apply(streams[n], patch['streams'][str(n)])
+              c = zlib.compressobj(6, zlib.DEFLATED, 15, 9 if n==2 else 8)
+              new = new.replace(f'__PDF_STREAM_{n}__'.encode(), c.compress(d)+c.flush())
+          assert len(new) == 75400 and sha(new) == expected, 'Exact PDF verification failed'
+          p.write_bytes(new)
+          print('Exact uploaded PDF verified:', sha(new))
+          PY
+      - name: Commit verified PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'website-resume/Resume Ryan Bonilla.pdf'
+          if ! git diff --cached --quiet; then
+            git commit -m "Replace resume with verified December 14 PDF"
+            git push origin HEAD:main
+          fi
